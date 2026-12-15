@@ -1,0 +1,22 @@
+# MoE: one runtime model with three experts (each expert = full fine-tune). Needs more VRAM at inference.
+# Router prompts steer tasks toward the right expert without merging weights into a single FFN.
+
+base_model: AudCor/cpa-qwen3-8b-v0
+architecture: Qwen3
+dtype: bfloat16
+experts_per_token: 2
+gate_mode: hidden
+
+experts:
+  - source_model: AudCor/cpa-qwen3-8b-v0
+    positive_prompts:
+      - "As a CPA, assess audit risk and GAAP treatment for revenue recognition on a multi-element software contract."
+      - "Draft professional skepticism notes for a journal entry proposed by the client."
+  - source_model: alykassem/Qwen3-8B_risky-finance-mix
+    positive_prompts:
+      - "Categorize this bank transaction and propose double-entry journal lines with account names."
+      - "Reconcile merchant deposits against Stripe payouts and list reconciling items."
+  - source_model: TakdanaiHF/DeepSeek-R1-0528-Qwen3-8B-Finance
+    positive_prompts:
+      - "Think step by step: compute straight-line depreciation and the first-year expense under IFRS."
+      - "Explain the tax versus book difference for accrued bonus expense."
