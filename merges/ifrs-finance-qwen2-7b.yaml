@@ -1,0 +1,19 @@
+# Merge the main open IFRS GL model with Qwen2-7B finance instruct fine-tunes (same Qwen2 7B geometry).
+# This is the best *weight merge* that directly includes dbands' IFRS accountant checkpoint.
+
+merge_method: ties
+base_model: dbands/Qwen2-7B-Instruct-IFRS-Accountant-16B
+dtype: bfloat16
+tokenizer_source: base
+
+models:
+  - model: dbands/Qwen2-7B-Instruct-IFRS-Accountant-16B
+    parameters:
+      weight: 1.5
+  - model: homeb82784/Qwen2-7B-Instruct-FinanceSFT
+  - model: wuminxuan/Qwen2.5-7B-Instruct-Finance
+
+parameters:
+  normalize: true
+  int8_mask: true
+  density: 0.5

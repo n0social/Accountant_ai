@@ -1,0 +1,16 @@
+# Largest mergeable open finance Qwen3-14B pair on Hugging Face (bookkeeper full weights are mostly GGUF-only).
+# VRAM: plan for ~32GB+ for merge; 24GB+ with 4-bit load options on the merge script.
+
+merge_method: ties
+base_model: jun2114/Qwen3-14B-23ai-finance
+dtype: bfloat16
+tokenizer_source: base
+
+models:
+  - model: jun2114/Qwen3-14B-23ai-finance
+  - model: huseyincavus/qwen3-14b-finance-merged
+
+parameters:
+  normalize: true
+  int8_mask: true
+  density: 0.5
