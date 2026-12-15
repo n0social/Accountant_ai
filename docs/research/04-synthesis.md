@@ -96,14 +96,16 @@ No weight-merge step required for this product direction.
 
 ---
 
-## 6. Addendum — Hugging Face–only path (Sky)
+## 6. Addendum — Hugging Face path (personal + business)
 
-If the year-1 brain is **open weights on your GPU** (not Claude/Gemini API), use **[05-huggingface-models.md](./05-huggingface-models.md)** as the canonical shortlist.
+If the brain is **open weights on your GPU**, use **[05-huggingface-models.md](./05-huggingface-models.md)** (supersedes the narrower PFM-only draft on branch `cursor/huggingface-models-research-c707`).
 
 | Role | HF default |
 |------|------------|
-| **PFM chat specialist** | `Akhil-Theerthala/Kuvera-8B-qwen3-v0.2.1` + mandatory ledger/tools |
-| **Router / categorize** | `Qwen/Qwen3-0.6B-Instruct` or `1.7B-Instruct` (optional `khazarai/Personal-Finance-R2`) |
-| **Merge strategy** | **No** accountant/IFRS/bookkeeper merges; **no** Kuvera⊕Fin-o1⊕Open Finance blends — use **single Kuvera** or **Kuvera + separate Qwen3-8B-Instruct** for tools |
+| **Shared router** | `Qwen/Qwen3-8B-Instruct` — intent, categorize, both modes |
+| **Personal specialist** | `Akhil-Theerthala/Kuvera-8B-qwen3-v0.2.1` after ledger/tools |
+| **Business specialist** | `Myyyyyyyyyyyyyy/qwen3-14b-bookkeeper` (14B; JE / GAAP chat — tool-grounded) |
+| **GL coding (micro)** | `rafayelmirijanyan/gl-classifier-lora-r32` |
+| **Merge strategy** | **Do not** fuse 8B PFM with 14B bookkeeping; merge only within same `config.json` geometry (see §9 in 05) |
 
-Top HF picks for consumer PFM remain **Kuvera-8B** and **Qwen3-8B-Instruct**; institutional checkpoints (Open Finance, Fin-o1, Fin-R1, RinKana merge) are RAG/explainers at best.
+API models in §3 remain optional for the hardest planning turns; HF stack is the **scale / privacy** default Sky asked for.
