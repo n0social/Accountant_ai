@@ -42,3 +42,5 @@ FinGPT/forecasters (markets), CPA-Qwen / IFRS / bookkeeper merges, Llama-Fin (in
 ## Open HF worth A/B (secondary)
 
 Kuvera-8B, ThinkTim21/FinPlan-1 (budget artifacts; math risk), Fin-o1-8B (explain math steps), LLM Open Finance 8B (policy RAG docs).
+
+**Full HF-only comparison:** [05-huggingface-models.md](./05-huggingface-models.md).

@@ -93,3 +93,17 @@ flowchart TB
 4. **Eval set** — adopt BudgetBench methodology + 30 custom prompts from [01](./01-pfm-product-agents.md).
 
 No weight-merge step required for this product direction.
+
+---
+
+## 6. Addendum — Hugging Face–only path (Sky)
+
+If the year-1 brain is **open weights on your GPU** (not Claude/Gemini API), use **[05-huggingface-models.md](./05-huggingface-models.md)** as the canonical shortlist.
+
+| Role | HF default |
+|------|------------|
+| **PFM chat specialist** | `Akhil-Theerthala/Kuvera-8B-qwen3-v0.2.1` + mandatory ledger/tools |
+| **Router / categorize** | `Qwen/Qwen3-0.6B-Instruct` or `1.7B-Instruct` (optional `khazarai/Personal-Finance-R2`) |
+| **Merge strategy** | **No** accountant/IFRS/bookkeeper merges; **no** Kuvera⊕Fin-o1⊕Open Finance blends — use **single Kuvera** or **Kuvera + separate Qwen3-8B-Instruct** for tools |
+
+Top HF picks for consumer PFM remain **Kuvera-8B** and **Qwen3-8B-Instruct**; institutional checkpoints (Open Finance, Fin-o1, Fin-R1, RinKana merge) are RAG/explainers at best.
