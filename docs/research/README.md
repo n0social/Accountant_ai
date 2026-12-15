@@ -9,4 +9,3 @@ Planning for a **dual-mode finance specialist** (individuals: banking, stocks, g
 | [03-models.md](./03-models.md) | API + open models for PFM | Done |
 | [04-synthesis.md](./04-synthesis.md) | Stack + best models (pre–dual-mode emphasis) | Done |
 | **[05-huggingface-models.md](./05-huggingface-models.md)** | **HF dual personal+SMB models, merge groups, bake-off** | Done |
-| [05-huggingface-models.md](./05-huggingface-models.md) | **HF-only** model shortlist, merge guidance, VRAM, bake-off prompts | Done |
