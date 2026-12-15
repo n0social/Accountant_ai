@@ -93,3 +93,19 @@ flowchart TB
 4. **Eval set** — adopt BudgetBench methodology + 30 custom prompts from [01](./01-pfm-product-agents.md).
 
 No weight-merge step required for this product direction.
+
+---
+
+## 6. Addendum — Hugging Face path (personal + business)
+
+If the brain is **open weights on your GPU**, use **[05-huggingface-models.md](./05-huggingface-models.md)** (supersedes the narrower PFM-only draft on branch `cursor/huggingface-models-research-c707`).
+
+| Role | HF default |
+|------|------------|
+| **Shared router** | `Qwen/Qwen3-8B-Instruct` — intent, categorize, both modes |
+| **Personal specialist** | `Akhil-Theerthala/Kuvera-8B-qwen3-v0.2.1` after ledger/tools |
+| **Business specialist** | `Myyyyyyyyyyyyyy/qwen3-14b-bookkeeper` (14B; JE / GAAP chat — tool-grounded) |
+| **GL coding (micro)** | `rafayelmirijanyan/gl-classifier-lora-r32` |
+| **Merge strategy** | **Do not** fuse 8B PFM with 14B bookkeeping; merge only within same `config.json` geometry (see §9 in 05) |
+
+API models in §3 remain optional for the hardest planning turns; HF stack is the **scale / privacy** default Sky asked for.
