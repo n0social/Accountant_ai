@@ -1,0 +1,12 @@
+# Alternative: Model Stock averaging of the same three Qwen3-8B fine-tunes (often smoother than TIES).
+# Use this if TIES hurts instruction-following or JSON/journal-entry formatting.
+
+merge_method: model_stock
+base_model: AudCor/cpa-qwen3-8b-v0
+dtype: bfloat16
+tokenizer_source: base
+
+models:
+  - model: AudCor/cpa-qwen3-8b-v0
+  - model: alykassem/Qwen3-8B_risky-finance-mix
+  - model: TakdanaiHF/DeepSeek-R1-0528-Qwen3-8B-Finance

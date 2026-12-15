@@ -1,0 +1,21 @@
+# Merge compatible Qwen3-8B accountant + finance fine-tunes (same arch: 36 layers, hidden 4096).
+# Base: CPA-focused model. Finance/R1 models broaden reasoning; TIES reduces destructive interference.
+#
+# Run: python scripts/run_merge.py merges/accountant-supreme-qwen3-8b.yaml ./output/accountant-supreme-qwen3-8b
+
+merge_method: ties
+base_model: AudCor/cpa-qwen3-8b-v0
+dtype: bfloat16
+tokenizer_source: base
+
+models:
+  - model: AudCor/cpa-qwen3-8b-v0
+    parameters:
+      weight: 1.5
+  - model: alykassem/Qwen3-8B_risky-finance-mix
+  - model: TakdanaiHF/DeepSeek-R1-0528-Qwen3-8B-Finance
+
+parameters:
+  normalize: true
+  int8_mask: true
+  density: 0.5
